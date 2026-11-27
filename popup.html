@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Warmup</h1>
+      <div class="sub" id="onSite">Open a feed to begin</div>
+    </div>
+    <div class="sites" id="sites">
+      <button data-s="tiktok" title="TikTok">TT</button>
+      <button data-s="youtube" title="YouTube Shorts">YT</button>
+      <button data-s="instagram" title="Instagram Reels">IG</button>
+      <button data-s="facebook" title="Facebook Reels">FB</button>
+    </div>
+  </header>
+
+  <section class="timer">
+    <div class="row"><div class="big" id="clock">00:00</div><span class="chip" id="chip">READY</span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="note" id="note">Stopped</div>
+  </section>
+
+  <section class="tiles">
+    <div class="tile"><b id="watched">0</b><span>WATCHED</span></div>
+    <div class="tile"><b id="liked">0</b><span>LIKED</span></div>
+    <div class="tile"><b id="commented">0</b><span>COMMENTS</span></div>
+  </section>
+
+  <h3>Watch each clip <em id="rangeLabel"></em></h3>
+  <section class="steppers">
+    <div class="step"><span>MIN</span><button data-k="minSec" data-d="-1">−</button><b id="minSec"></b><button data-k="minSec" data-d="1">+</button></div>
+    <div class="step"><span>MAX</span><button data-k="maxSec" data-d="-1">−</button><b id="maxSec"></b><button data-k="maxSec" data-d="1">+</button></div>
+  </section>
+  <p class="help">Clips shorter than that are watched to the end. Runs until you press Stop.</p>
+
+  <h3>YouTube rounds <em>0 = off, 99 = unlimited</em></h3>
+  <section class="steppers">
+    <div class="step"><span>SHORTS</span><button data-k="shortsMax" data-d="-1">−</button><b id="shortsMax"></b><button data-k="shortsMax" data-d="1">+</button></div>
+    <div class="step"><span>LONG</span><button data-k="longMax" data-d="-1">−</button><b id="longMax"></b><button data-k="longMax" data-d="1">+</button></div>
+  </section>
+  <div class="seg two" id="startMode"><button data-m="shorts">Start with Shorts</button><button data-m="long">Start with long</button></div>
+  <p class="help" id="roundHelp"></p>
+
+  <section class="toggles">
+    <label class="tog"><span>↓ Move to next clip</span><input type="checkbox" id="moveNext"><i></i></label>
+    <label class="tog"><span>♡ Like videos (YouTube)</span><input type="checkbox" id="autoLike"><i></i></label>
+    <div id="likeBox" hidden>
+      <div class="every"><span>Like chance</span><b id="likeChanceLabel"></b></div>
+      <input type="range" id="likeChance" min="0" max="100" step="5">
+    </div>
+
+    <label class="tog" id="aiTog"><span>💬 Auto comment with AI (YouTube)</span><input type="checkbox" id="autoComment"><i></i></label>
+    <label class="tog" id="randTog"><span>🎲 Auto comment random words (no key)</span><input type="checkbox" id="randomComment"><i></i></label>
+    <div id="commentBox" hidden>
+      <div id="aiBox" hidden>
+        <label class="lbl">Gemini API key <a class="keylink" href="https://aistudio.google.com/apikey" target="_blank">get free key</a> <button class="link" id="testKey" type="button">test</button></label>
+        <input type="password" id="geminiKey" placeholder="AIza..." autocomplete="off" spellcheck="false">
+        <label class="lbl">Model <span class="keylink">leave "auto"</span></label>
+        <input type="text" id="geminiModel" list="modelList" placeholder="auto" autocomplete="off" spellcheck="false">
+        <datalist id="modelList">
+          <option value="gemini-flash-latest"></option>
+          <option value="gemini-flash-lite-latest"></option>
+          <option value="auto"></option>
+        </datalist>
+        <label class="lbl">Comment style (optional)</label>
+        <textarea id="commentStyle" rows="2" placeholder="e.g. short, hyped, gamer slang"></textarea>
+      </div>
+      <div id="randBox" hidden>
+        <label class="lbl">Custom words or lines (optional)</label>
+        <textarea id="randWords" rows="3" placeholder="one per line, e.g.&#10;goated&#10;this is actually so good"></textarea>
+        <p class="help">Builds the comment from the video title plus a word bank. A single word gets dropped into a template, a full line is posted as-is.</p>
+      </div>
+      <div class="every"><span>Comment chance</span><b id="commentChanceLabel"></b></div>
+      <input type="range" id="commentChance" min="0" max="100" step="5">
+    </div>
+
+    <label class="tog"><span>⌕ Auto search</span><input type="checkbox" id="autoSearch"><i></i></label>
+    <div id="searchBox" hidden>
+      <textarea id="keywords" rows="4" placeholder="One search per line, e.g.&#10;gta 6 funny moments&#10;ishowspeed highlights"></textarea>
+      <label class="tog small"><span>Add random words</span><input type="checkbox" id="randomWords"><i></i></label>
+      <div class="every"><span>New search every</span>
+        <button data-k="searchEvery" data-d="-1">−</button><b id="searchEvery"></b><button data-k="searchEvery" data-d="1">+</button>
+        <span>clips</span></div>
+    </div>
+  </section>
+
+  <button class="go" id="go">Start warmup</button>
+  <div class="foot"><span id="hint"></span><button class="link" id="reset">Reset counters</button></div>
+  <script src="popup.js"></script>
+</body>
+</html>

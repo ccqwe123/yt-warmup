@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Warmup Watcher",
+  "version": "1.5.0",
+  "description": "Auto-watch clips, move to the next one, and post comments on TikTok, YouTube Shorts, Instagram Reels and Facebook Reels.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.tiktok.com/*",
+    "https://www.youtube.com/*",
+    "https://www.instagram.com/*",
+    "https://www.facebook.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Warmup" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.tiktok.com/*",
+        "https://www.youtube.com/*",
+        "https://www.instagram.com/*",
+        "https://www.facebook.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
